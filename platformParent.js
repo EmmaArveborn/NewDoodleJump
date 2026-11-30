@@ -7,7 +7,7 @@ constructor(x, y, width, height){
     this.height= height;
 }
 draw () {
-    fill ( 250, 50, 50); 
+    fill ( 1, 50, 32); 
     rect (this.xPos, this.yPos, this.width, this.height);
 }
 }

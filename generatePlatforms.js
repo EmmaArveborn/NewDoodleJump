@@ -1,0 +1,20 @@
+import BreakingPlatform from "./breakingPlatform";
+import MovingPlatform from "./movingPlatform";
+import StaticPlatform from "./staticPlatform";
+
+function generatePlatforms (platform){ 
+    
+    for (let i=0; i <10; i++) { 
+        let x = random (0, 430);
+        let y = 500 - i * 70;
+    let platformType = floor(random(3));
+
+    if (platformType === 0) {
+        platforms.push(new StaticPlatform(x, y, 70, 15)); 
+    } else if 
+     (platformType === 1) { 
+        platforms.push(new MovingPlatform(x,y, 70, 15));
+        
+     } else platforms.push(new BreakingPlatform(x, y, 70, 15));
+    }
+}
