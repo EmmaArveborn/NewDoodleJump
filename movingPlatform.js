@@ -1,4 +1,4 @@
-import Platform from "./platformParent";
+import Platform from "./platformParent.js";
 
 export default class MovingPlatform extends Platform {
   constructor(x, y, width, height) {
