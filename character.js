@@ -64,4 +64,18 @@ export default class Character{
         circle (this.xPos +3, this.yPos -1, 0.5); 
     }
     
+jump (){
+        this.yPos -= 100;
+    }
+fall(){
+        this.yPos += 20;
+    }
+isColliding (object){
+    if ( Math.abs(this.yPos + this.height - object.yPos) < 5 && 
+    this.xPos + this.width >= object.xPos &&
+    this.xPos<= object.xPos + object.width)
+    { return true ;
+    }
+    return false; 
+}
 }
