@@ -21,7 +21,7 @@ let platforms = [
 
 function setup() {
     createCanvas(400, 700);
-    startButton = new Button(150, 300, 200, 100, "GAME START");
+    startButton = new Button(100, 300, 200, 100, "GAME START");
 }
 
 function draw() {
