@@ -3,7 +3,7 @@ import StaticPlatform from "./staticPlatform.js";
 import MovingPlatform from "./movingPlatform.js";
 import BreakingPlatform from "./breakingPlatform.js";
 import generatePlatforms from "./generatePlatforms.js";
-
+import Character from "./character.js";
 
 const gameState = {
     intro: "gameIntro",
@@ -12,6 +12,7 @@ const gameState = {
 
 let currentGameState = gameState.intro;
 let startButton;
+ 
 
 let platforms = [
     new MovingPlatform (50, 600, 70, 15), 
@@ -22,6 +23,7 @@ let platforms = [
 function setup() {
     createCanvas(400, 700);
     startButton = new Button(150, 300, 200, 100, "GAME START");
+    character = new Character(250, 670);
 }
 
 function draw() {
@@ -34,13 +36,16 @@ function draw() {
             platform.draw();
          if(platform instanceof MovingPlatform) {
             platform.move(); 
-         if(platform instanceof BreakingPlatform) {
+         if (platform instanceof BreakingPlatform) {
             platform.break();
-            }
+          } 
         }
-        }
+
+      }
+      character.draw(); 
     }
 }
+
  
 function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {

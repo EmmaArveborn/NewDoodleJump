@@ -9,54 +9,59 @@ export default class Character{
     this.width = width;
     this.height = height; 
     }
-    draw () { 
-background (250, 250, 250); 
-
-let x = this.xPos;
-let y = this.yPos;
-
-    // body
-    fill (250, 50, 10);
-    triangle (x+ 100, y+170, x+ 85, y+ 250, x+ 115, y+ 250);
+    draw () {  
+        // legs 
+        line (this.xPos -7, this.yPos +19, this.xPos -7, this.yPos + 30); 
+        line (this.xPos + 7, this.yPos + 19, this.xPos +7, this.yPos + 30);
+        
+        
+        // Body 
+        fill (250, 50, 10);
+        triangle (this.xPos, this.yPos, this.xPos - 10, this.yPos + 20, this.xPos + 10, this.yPos+ 20);
     
-    // Legs
-    stroke (50, 50, 50);
-    line ( x+104, y+254, x+104, y+266);
-    line ( x+94, y+254, x+94, y+266);
+        // skrit hem
+        fill (250, 250, 250);
+        stroke (211, 211, 211); 
+        circle (this.xPos-10, this.yPos + 20, 8);
+        circle (this.xPos + 10, this.yPos + 20, 8);
+        circle (this.xPos - 6, this.yPos + 21, 8);
+        circle (this.xPos + 6, this.yPos + 21, 8);
+        circle (this.xPos, this.yPos + 22, 8);
 
-    // skirt hem
-    fill (250, 250, 250); 
-    stroke ( 211, 211, 211); 
-    circle (x + 100, y+ 250, 10);
-    circle (x + 85, y+ 250, 10);
-    circle (x + 93, y+ 250, 10);
-    circle (x + 113, y+ 250, 10);
-    circle (x + 107, y+ 250, 10);
+        // head
+        fill (197, 140, 133);
+        stroke(250, 250, 250); 
+        circle (this.xPos, this.yPos, 15);
 
-    // Head
-    stroke (250, 250,250); 
-    fill (197, 140, 133);
-    circle ( x+ 100, y+ 180, 25);
-    fill (250,250,250);
-    circle (x+ 96, y+ 178, 6);
-    circle (x+ 105, y+ 178, 6);
-    fill (50, 50, 50);
-    circle ( x+ 105, y+ 178, 5);
-    circle ( x+ 96, y+ 178, 5);
+        fill (211,211,211);
+        circle (this.xPos -8, this.yPos, 5);
+        circle (this.xPos - 6, this.yPos - 5, 5);
+        circle (this.xPos -8, this.yPos -3, 5);
 
-    // Hat
-    fill (250, 50, 10);
-    triangle ( x+110, y+ 157, x+101, y + 168, x+ 108, y+ 171); 
-    stroke ( 211, 211, 211); 
-    fill (250, 250, 250);
-    circle ( x+109, y+159, 5); 
-    circle ( x+ 108, y+ 170, 3); 
-    circle ( x+ 105, y+ 169, 3); 
-    circle ( x+ 102, y+ 168, 3); 
+        circle (this.xPos +8, this.yPos, 5);
+        circle (this.xPos + 6, this.yPos -5, 5);
+        circle (this.xPos + 8, this.yPos -3, 5);
 
-    // Arms
-    stroke (50, 50, 50);
-    line ( x+ 106, y+ 202, x+ 122, y+ 212);
-    line ( x+ 94, y+ 202, x+ 78, y+ 212); 
-}
+
+        circle(this.xPos + 3, this.yPos- 7, 5);
+
+        circle (this.xPos -3, this.yPos - 7,5);
+        circle (this.xPos, this.yPos - 8, 5);
+
+        // eyes
+        fill (250,250, 250);
+        stroke (33, 33, 33);
+        strokeWeight(0.5);
+        circle (this.xPos -3, this.yPos -1, 3);
+        fill (10,10,10); 
+        circle ( this.xPos -3, this.yPos -1, 0.5);
+
+        fill (250, 250,250); 
+       
+        circle (this.xPos + 3, this.yPos -1, 3);
+       
+        fill(10,10,10);
+        circle (this.xPos +3, this.yPos -1, 0.5); 
+    }
+    
 }
