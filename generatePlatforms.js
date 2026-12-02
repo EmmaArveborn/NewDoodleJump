@@ -5,7 +5,7 @@ import StaticPlatform from "./staticPlatform";
 function generatePlatforms (platform){ 
     
     for (let i=0; i <10; i++) { 
-        let x = random (0, 430);
+        let x = random (0, 330);
         let y = 500 - i * 70;
     let platformType = floor(random(3));
 

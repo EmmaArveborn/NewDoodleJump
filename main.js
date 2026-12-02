@@ -4,6 +4,7 @@ import MovingPlatform from "./movingPlatform.js";
 import BreakingPlatform from "./breakingPlatform.js";
 import generatePlatforms from "./generatePlatforms.js";
 
+
 const gameState = {
     intro: "gameIntro",
     active: "gameActive",
@@ -19,7 +20,7 @@ let platforms = [
 ];
 
 function setup() {
-    createCanvas(500, 700);
+    createCanvas(400, 700);
     startButton = new Button(150, 300, 200, 100, "GAME START");
 }
 
@@ -45,6 +46,7 @@ function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {
         currentGameState = gameState.active;
         generatePlatforms();
+        
     }
 }
 

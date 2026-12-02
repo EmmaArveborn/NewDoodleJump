@@ -1,8 +1,20 @@
+
+
+export default class Character{ 
+   
+
+    constructor (x, y, width, height){
+    this.xPos = x;
+    this.yPos = y; 
+    this.width = width;
+    this.height = height; 
+    }
+    draw () { 
 background (250, 250, 250); 
 
-let x = 100;
-let y = 100;
-function draw (){ 
+let x = this.xPos;
+let y = this.yPos;
+
     // body
     fill (250, 50, 10);
     triangle (x+ 100, y+170, x+ 85, y+ 250, x+ 115, y+ 250);
@@ -46,5 +58,5 @@ function draw (){
     stroke (50, 50, 50);
     line ( x+ 106, y+ 202, x+ 122, y+ 212);
     line ( x+ 94, y+ 202, x+ 78, y+ 212); 
-
+}
 }

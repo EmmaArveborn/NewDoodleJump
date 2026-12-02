@@ -4,7 +4,7 @@ export default class MovingPlatform extends Platform {
   constructor(x, y, width, height) {
     super(x, y, width, height);
 
-    this.maxX = 500 - this.width;
+    this.maxX = 400 - this.width;
     this.minX = 0;
     this.speed = 2;
   }
