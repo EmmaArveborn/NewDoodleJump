@@ -23,6 +23,7 @@ let platforms = [
 function setup() {
     createCanvas(400, 700);
     startButton = new Button(100, 300, 200, 100, "GAME START");
+    character = new Character (250, 670);
 }
 
 function draw() {
