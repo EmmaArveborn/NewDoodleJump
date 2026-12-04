@@ -6,8 +6,11 @@ export default class Character{
     constructor (x, y, width, height){
     this.xPos = x;
     this.yPos = y; 
-    this.width = width;
-    this.height = height; 
+    this.width = 28;
+    this.height = 30;
+    this.velocityY = 0;
+    this.gravity = 0.5;
+    this.bounceStrength = -15; 
     }
     draw () {  
         // legs 
@@ -65,17 +68,38 @@ export default class Character{
     }
     
 jump (){
-        this.yPos -= 100;
+        this.velocityY = this.bounceStrength;
     }
 fall(){
-        this.yPos += 20;
+        this.velocityY += this.gravity;
+        this.yPos += this.velocityY;
     }
-isColliding (object){
-    if ( Math.abs(this.yPos + this.height - object.yPos) < 5 && 
-    this.xPos + this.width >= object.xPos &&
-    this.xPos<= object.xPos + object.width)
-    { return true ;
+
+moveSideways() {
+    if (keyIsDown(LEFT_ARROW)){
+        this.xPos -= 5;
     }
-    return false; 
+    if (keyIsDown(RIGHT_ARROW)){
+        this.xPos += 5;
+    }
+
+    if (this.xPos > width) {
+        this.xPos = 0;
+    } else if (this.xPos < 0){
+        this.xPos = width;
+    } 
+}
+
+isColliding (platform){
+        const feet = this.yPos + this.height;
+        const feetBefore = feet - this.velocityY;
+
+        return (
+            this.velocityY > 0 &&
+            this.xPos + this.width / 2 > platform.xPos &&
+            this.xPos - this.width / 2 < platform.xPos + platform.width &&
+            feetBefore <= platform.yPos &&
+            feet >= platform.yPos
+        );
 }
 }

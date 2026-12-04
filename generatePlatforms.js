@@ -2,8 +2,9 @@ import BreakingPlatform from "./breakingPlatform";
 import MovingPlatform from "./movingPlatform";
 import StaticPlatform from "./staticPlatform";
 
-function generatePlatforms (platform){ 
-    
+export default function generatePlatforms (){ 
+    const platforms = [];
+
     for (let i=0; i <10; i++) { 
         let x = random (0, 330);
         let y = 500 - i * 70;
@@ -15,6 +16,9 @@ function generatePlatforms (platform){
      (platformType === 1) { 
         platforms.push(new MovingPlatform(x,y, 70, 15));
         
-     } else platforms.push(new BreakingPlatform(x, y, 70, 15));
+     } else {
+        platforms.push(new BreakingPlatform(x, y, 70, 15));
     }
+}
+    return platforms;
 }

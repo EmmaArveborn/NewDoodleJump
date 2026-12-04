@@ -12,18 +12,21 @@ const gameState = {
 
 let currentGameState = gameState.intro;
 let startButton;
- 
+let character;
+let platforms = [];
 
-let platforms = [
-    new MovingPlatform (50, 600, 70, 15), 
-    new StaticPlatform (150, 650, 70, 15),
-    new BreakingPlatform (200, 550, 70,15),
-];
 
 function setup() {
     createCanvas(400, 700);
     startButton = new Button(100, 300, 200, 100, "GAME START");
-    character = new Character (250, 670);
+}
+
+function startGame() {
+    platforms = generatePlatforms();
+    platforms.push(new StaticPlatform(0, 690, 400, 15));
+    platforms.push(new StaticPlatform(100, 640, 70, 15));
+    character = new Character(185, 600);
+    currentGameState = gameState.active;
 }
 
 function draw() {
@@ -32,16 +35,25 @@ function draw() {
     if (currentGameState === gameState.intro) {
         startButton.draw();
     } else if (currentGameState === gameState.active) {
+    character.fall();
+    character.moveSideways();
+
         for (let platform of platforms) {
             platform.draw();
+
          if(platform instanceof MovingPlatform) {
             platform.move(); 
+         }
+
          if (platform instanceof BreakingPlatform) {
             platform.break();
-          } 
-        }
+         }
 
+         if (character.isColliding(platform)){
+            character.jump();
+         } 
       }
+
       character.draw(); 
     }
 }
@@ -49,9 +61,7 @@ function draw() {
  
 function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {
-        currentGameState = gameState.active;
-        generatePlatforms();
-        
+        startGame();
     }
 }
 
