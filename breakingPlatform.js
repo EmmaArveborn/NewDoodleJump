@@ -8,7 +8,7 @@ export default class BreakingPlatform extends Platform {
  draw () { 
     if (!this.isBroken){
     fill (137, 81, 41);
-    rect ( this.xPos, this.yPos, this.width, this.height);
+    rect ( this.xPos, this.yPos, 70, 15);
  }
 }
 break () { 
