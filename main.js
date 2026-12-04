@@ -57,7 +57,6 @@ function draw() {
             }
          } 
       }
-    
       character.draw(); 
     }
 }
