@@ -39,6 +39,10 @@ function draw() {
     character.moveSideways();
 
         for (let platform of platforms) {
+            if (platform instanceof BreakingPlatform && platform.isBroken) {
+                continue;
+            }
+
             platform.draw();
 
          if(platform instanceof MovingPlatform) {
