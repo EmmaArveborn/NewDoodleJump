@@ -45,8 +45,8 @@ function draw() {
             platform.move(); 
          }
 
-         if (platform instanceof BreakingPlatform && platform.isBroken) {
-            continue;
+         if (platform instanceof BreakingPlatform) {
+            platform.break();
          }
 
          if (character.isColliding(platform)){
@@ -57,7 +57,7 @@ function draw() {
             }
          } 
       }
-
+    
       character.draw(); 
     }
 }

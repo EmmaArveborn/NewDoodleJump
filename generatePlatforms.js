@@ -16,7 +16,7 @@ export default function generatePlatforms (){
      (platformType === 1) { 
         platforms.push(new MovingPlatform(x,y, 70, 15));
         
-     } else {
+     } else if (platformType === 2) {
         platforms.push(new BreakingPlatform(x, y, 70, 15));
     }
 }
