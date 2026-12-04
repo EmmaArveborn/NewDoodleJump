@@ -39,22 +39,22 @@ function draw() {
     character.moveSideways();
 
         for (let platform of platforms) {
-            if (platform instanceof BreakingPlatform && platform.isBroken) {
-                continue;
-            }
-
             platform.draw();
 
          if(platform instanceof MovingPlatform) {
             platform.move(); 
          }
 
-         if (platform instanceof BreakingPlatform) {
-            platform.break();
+         if (platform instanceof BreakingPlatform && platform.isBroken) {
+            continue;
          }
 
          if (character.isColliding(platform)){
             character.jump();
+
+            if (platform instanceof BreakingPlatform) {
+                platform.break();
+            }
          } 
       }
 
