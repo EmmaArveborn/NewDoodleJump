@@ -15,6 +15,8 @@ let startButton;
 let character;
 let platforms = [];
 
+const scrollLine = 300;
+let backgroundOffset = 0;
 
 function setup() {
     createCanvas(400, 700);
@@ -34,8 +36,20 @@ function draw() {
 
     if (currentGameState === gameState.intro) {
         startButton.draw();
+        
     } else if (currentGameState === gameState.active) {
+
     character.fall();
+    if (character.yPos < scrollLine) {
+        const scrollAmount = scrollLine - character.yPos;
+        character.yPos = scrollLine;
+
+        for (let platform of platforms) {
+            platform.yPos += scrollAmount;
+        }
+        backgroundOffset += scrollAmount;
+    }
+
     character.moveSideways();
 
         for (let platform of platforms) {
@@ -61,7 +75,6 @@ function draw() {
     }
 }
 
- 
 function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {
         startGame();
