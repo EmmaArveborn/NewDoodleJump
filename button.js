@@ -10,12 +10,16 @@ export default class Button {
 
     draw(){
         push();
-        textSize(25);
+        textSize(28);
         textAlign(CENTER, CENTER);
-        textFont("Verdana");
-        fill(135, 210, 230); //Färg på textrutan
+        textFont("Garamond");
+        textStyle(BOLD);
+        fill(1, 50, 32); //Color of button
+        stroke(241, 218, 196);
+        strokeWeight(5);
         rect(this.xPos, this.yPos, this.width, this.height, 25);
-        fill(0,0,0); //Färg på text
+        fill(241, 218, 196); //Color of text
+        noStroke();
         text(this.text, 
             this.xPos + this.width / 2,
             this.yPos + this.height / 2);

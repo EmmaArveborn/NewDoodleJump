@@ -37,7 +37,7 @@ function startGame() {
 }
 
 function draw() {
-    background("lightblue");
+    background(82, 153, 211);
 
     if (currentGameState === gameState.intro) {
         startButton.draw();
@@ -100,7 +100,9 @@ function draw() {
         push();
         textAlign(CENTER, CENTER);
         textSize(48);
-        fill("black");
+        textFont("Garamond");
+        textStyle(BOLD);
+        fill(1, 50, 32);
         text("GAME OVER", width / 2, height / 2 - 50);
         text("Score: " + Math.floor(backgroundOffset / 100), width / 2, height / 2);
         pop();
