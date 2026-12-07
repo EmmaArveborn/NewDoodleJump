@@ -2,8 +2,7 @@ import Button from "./button.js";
 import StaticPlatform from "./staticPlatform.js";
 import MovingPlatform from "./movingPlatform.js";
 import BreakingPlatform from "./breakingPlatform.js";
-import generatePlatforms from "./generatePlatforms.js";
-import generatePlatform from "./generatePlatforms.js";
+import generatePlatforms, {generatePlatform} from "./generatePlatforms.js";
 import Character from "./character.js";
 
 const gameState = {
@@ -14,6 +13,7 @@ const gameState = {
 
 let currentGameState = gameState.intro;
 let startButton;
+let restartButton;
 let character;
 const platformGap = 70;
 let platforms = [];
@@ -32,6 +32,7 @@ function startGame() {
     platforms.push(new StaticPlatform(0, 690, 400, 15));
     platforms.push(new StaticPlatform(100, 640, 70, 15));
     character = new Character(185, 600);
+    backgroundOffset = 0;
     currentGameState = gameState.active;
 }
 
@@ -88,17 +89,21 @@ function draw() {
                 platform.break();
             }
          } 
+        }
 
         if (character.yPos > height) {
             currentGameState = gameState.lose;
         }  
-      } 
+
       character.draw(); 
     } else if (currentGameState === gameState.lose) {
+        push();
         textAlign(CENTER, CENTER);
         textSize(48);
         fill("black");
         text("GAME OVER", width / 2, height / 2 - 50);
+        text("Score: " + Math.floor(backgroundOffset / 100), width / 2, height / 2);
+        pop();
 
         restartButton.draw();
     } 
@@ -109,7 +114,7 @@ function mouseClicked() {
         startGame();
     }
     else if (currentGameState === gameState.lose && restartButton.isHovered()) {
-        resetGame();
+        startGame();
     }
 }
 
