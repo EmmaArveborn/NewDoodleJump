@@ -3,6 +3,7 @@ import StaticPlatform from "./staticPlatform.js";
 import MovingPlatform from "./movingPlatform.js";
 import BreakingPlatform from "./breakingPlatform.js";
 import generatePlatforms from "./generatePlatforms.js";
+import generatePlatform from "./generatePlatforms.js";
 import Character from "./character.js";
 
 const gameState = {
@@ -13,6 +14,7 @@ const gameState = {
 let currentGameState = gameState.intro;
 let startButton;
 let character;
+const platformGap = 70;
 let platforms = [];
 
 const scrollLine = 300;
@@ -48,6 +50,20 @@ function draw() {
             platform.yPos += scrollAmount;
         }
         backgroundOffset += scrollAmount;
+    }
+
+    platforms = platforms.filter((platform) => platform.yPos < height);
+
+    let highestY = height;
+    for (let platform of platforms) {
+        if (platform.yPos < highestY) {
+            highestY = platform.yPos;
+        }
+    }
+
+    while (highestY > -platformGap) {
+        highestY -= platformGap;
+        platforms.push(generatePlatform(highestY));
     }
 
     character.moveSideways();
