@@ -14,6 +14,8 @@ export default class Character{
     }
     draw () {  
         // legs 
+        strokeWeight (0.5);
+        stroke (33, 33, 33);
         line (this.xPos -7, this.yPos +19, this.xPos -7, this.yPos + 30); 
         line (this.xPos + 7, this.yPos + 19, this.xPos +7, this.yPos + 30);
         
@@ -52,19 +54,19 @@ export default class Character{
         circle (this.xPos, this.yPos - 8, 5);
 
         // eyes
-        fill (250,250, 250);
+        fill (25, 25, 112);
         stroke (33, 33, 33);
-        strokeWeight(0.5);
+        strokeWeight(0);
         circle (this.xPos -3, this.yPos -1, 3);
-        fill (10,10,10); 
-        circle ( this.xPos -3, this.yPos -1, 0.5);
+        fill (255, 255, 255); 
+        circle ( this.xPos -4, this.yPos -2, 1.5);
 
-        fill (250, 250,250); 
+        fill (25, 25, 112); 
        
         circle (this.xPos + 3, this.yPos -1, 3);
        
-        fill(10,10,10);
-        circle (this.xPos +3, this.yPos -1, 0.5); 
+        fill(255, 255, 255);
+        circle (this.xPos +2, this.yPos -2, 1.5); 
     }
     
 jump (){

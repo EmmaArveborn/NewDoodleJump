@@ -10,7 +10,7 @@ export default class MovingPlatform extends Platform {
   }
 
   draw() {
-    fill (1, 50, 32);
+    fill (229, 68, 109);
     rect(this.xPos, this.yPos, this.width, this.height);
   }
 
