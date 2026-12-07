@@ -8,6 +8,7 @@ import Character from "./character.js";
 
 const gameState = {
     intro: "gameIntro",
+    lose: "gameLose",
     active: "gameActive",
 };
 
@@ -23,6 +24,7 @@ let backgroundOffset = 0;
 function setup() {
     createCanvas(400, 700);
     startButton = new Button(100, 300, 200, 100, "GAME START");
+    restartButton = new Button(100, 400, 200, 100, "REPLAY");
 }
 
 function startGame() {
@@ -86,14 +88,28 @@ function draw() {
                 platform.break();
             }
          } 
-      }
+
+        if (character.yPos > height) {
+            currentGameState = gameState.lose;
+        }  
+      } 
       character.draw(); 
-    }
+    } else if (currentGameState === gameState.lose) {
+        textAlign(CENTER, CENTER);
+        textSize(48);
+        fill("black");
+        text("GAME OVER", width / 2, height / 2 - 50);
+
+        restartButton.draw();
+    } 
 }
 
 function mouseClicked() {
     if (currentGameState === gameState.intro && startButton.isHovered()) {
         startGame();
+    }
+    else if (currentGameState === gameState.lose && restartButton.isHovered()) {
+        resetGame();
     }
 }
 
